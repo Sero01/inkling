@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inkling — your morning, set in type</title>
+<meta name="description" content="A morning journal that reads your punctuation, case, rhythm and energy — and sets your own words as a typographic phone wallpaper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__rule"></div>
+  <div class="masthead__row">
+    <span class="masthead__ed">morning edition</span>
+    <h1 class="masthead__title">inkling</h1>
+    <span class="masthead__date" id="masthead-date"></span>
+  </div>
+  <p class="masthead__sub">a journal that reads <em>how</em> you write — your punctuation, your lowercase,
+  your sentence rhythm, the energy behind the words — and sets it all in type.</p>
+  <div class="masthead__rule masthead__rule--thin"></div>
+</header>
+
+<main class="spread">
+
+  <!-- ——— left page: the writing desk ——— -->
+  <section class="desk" aria-label="journal entry">
+    <div class="desk__head">
+      <span class="desk__label">today’s entry</span>
+      <span class="desk__count" id="wordcount"></span>
+    </div>
+    <textarea id="entry" spellcheck="false"
+      aria-label="write your journal entry"></textarea>
+    <div class="desk__actions">
+      <button class="btn btn--ink" id="set-type">set it in type</button>
+      <button class="btn" id="again" disabled>another pull</button>
+      <span class="desk__hint">⌘↵</span>
+    </div>
+
+    <aside class="reading" id="reading" hidden>
+      <h2 class="reading__title">what the type read in you</h2>
+      <ul class="reading__notes" id="notes"></ul>
+      <p class="reading__palette" id="palette-name"></p>
+      <div class="reading__comps">
+        <span class="reading__comps-label">form</span>
+        <button class="chip" data-comp="constellation">constellation</button>
+        <button class="chip" data-comp="broadsheet">broadsheet</button>
+        <button class="chip" data-comp="tide">tide</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ——— right page: the proof ——— -->
+  <section class="proof" aria-label="wallpaper preview">
+    <figure class="phone" id="phone">
+      <div class="phone__screen">
+        <canvas id="wallpaper" width="1170" height="2532"></canvas>
+        <div class="phone__lock">
+          <span class="phone__date" id="lock-date"></span>
+          <span class="phone__clock" id="clock"></span>
+        </div>
+        <div class="phone__notch"></div>
+        <div class="phone__empty">
+          <span>your wallpaper<br>proofs here</span>
+        </div>
+      </div>
+    </figure>
+    <button class="btn btn--ink proof__dl" id="download" disabled>download wallpaper · 1170 × 2532</button>
+  </section>
+
+</main>
+
+<!-- ——— the shelf: past mornings ——— -->
+<section class="shelf-wrap" id="shelf-wrap" hidden>
+  <h2 class="shelf-wrap__title">past mornings</h2>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<footer class="colophon">
+  <p>everything stays on this device — no account, no cloud, just your words and some type.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
